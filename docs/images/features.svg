@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 620" width="1280" height="620" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f29"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#e2451a"/></linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f26522" stop-opacity="0.28"/><stop offset="1" stop-color="#f26522" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/></filter>
+  
+</defs>
+<rect width="1280" height="620" rx="24" fill="url(#bg)"/><rect x="0.5" y="0.5" width="1279" height="619" rx="24" fill="none" stroke="#fff" stroke-opacity="0.07"/>
+<clipPath id="card0"><rect x="32" y="32" width="389" height="266" rx="18"/></clipPath>
+<rect x="32" y="32" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="32" y="32" width="389" height="5" fill="#f26522" fill-opacity="0.9" clip-path="url(#card0)"/>
+<rect x="32" y="32" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="90.0" cy="98.0" r="30" fill="#f26522" fill-opacity="0.13" stroke="#f26522" stroke-opacity="0.35"/><g transform="translate(75.9 83.9) scale(1.175)" fill="none" stroke="#f26522" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 12h10M7 15h6"/></g>
+<text x="64.0" y="172.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >Server browser</text>
+<text x="64.0" y="208.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >Every public server with the filters</text><text x="64.0" y="232.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >you know from FiveM – plus regex,</text><text x="64.0" y="257.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >resource and country search.</text>
+<clipPath id="card1"><rect x="445" y="32" width="389" height="266" rx="18"/></clipPath>
+<rect x="445" y="32" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="445" y="32" width="389" height="5" fill="#60a5fa" fill-opacity="0.9" clip-path="url(#card1)"/>
+<rect x="445" y="32" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="503.3333333333333" cy="98.0" r="30" fill="#60a5fa" fill-opacity="0.13" stroke="#60a5fa" stroke-opacity="0.35"/><g transform="translate(489.2333333333333 83.9) scale(1.175)" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></g>
+<text x="477.3333333333333" y="172.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >Deep analysis</text>
+<text x="477.3333333333333" y="208.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >IP &amp; port, owner, forum profile,</text><text x="477.3333333333333" y="232.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >artifact version rating and</text><text x="477.3333333333333" y="257.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >detected framework stack.</text>
+<clipPath id="card2"><rect x="859" y="32" width="389" height="266" rx="18"/></clipPath>
+<rect x="859" y="32" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="859" y="32" width="389" height="5" fill="#4cc978" fill-opacity="0.9" clip-path="url(#card2)"/>
+<rect x="859" y="32" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="916.6666666666666" cy="98.0" r="30" fill="#4cc978" fill-opacity="0.13" stroke="#4cc978" stroke-opacity="0.35"/><g transform="translate(902.5666666666666 83.9) scale(1.175)" fill="none" stroke="#4cc978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></g>
+<text x="890.6666666666666" y="172.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >One-click copy</text>
+<text x="890.6666666666666" y="208.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >A complete text report, raw JSON,</text><text x="890.6666666666666" y="232.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >join links and a copy button</text><text x="890.6666666666666" y="257.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >next to every single value.</text>
+<clipPath id="card3"><rect x="32" y="322" width="389" height="266" rx="18"/></clipPath>
+<rect x="32" y="322" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="32" y="322" width="389" height="5" fill="#f0be3c" fill-opacity="0.9" clip-path="url(#card3)"/>
+<rect x="32" y="322" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="90.0" cy="388.0" r="30" fill="#f0be3c" fill-opacity="0.13" stroke="#f0be3c" stroke-opacity="0.35"/><g transform="translate(75.9 373.9) scale(1.175)" fill="none" stroke="#f0be3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></g>
+<text x="64.0" y="462.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >Flags &amp; logos</text>
+<text x="64.0" y="498.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >Country flags and server logos</text><text x="64.0" y="522.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >right in the list, loaded lazily</text><text x="64.0" y="547.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >for visible rows only.</text>
+<clipPath id="card4"><rect x="445" y="322" width="389" height="266" rx="18"/></clipPath>
+<rect x="445" y="322" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="445" y="322" width="389" height="5" fill="#b48cff" fill-opacity="0.9" clip-path="url(#card4)"/>
+<rect x="445" y="322" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="503.3333333333333" cy="388.0" r="30" fill="#b48cff" fill-opacity="0.13" stroke="#b48cff" stroke-opacity="0.35"/><g transform="translate(489.2333333333333 373.9) scale(1.175)" fill="none" stroke="#b48cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></g>
+<text x="477.3333333333333" y="462.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >7 languages</text>
+<text x="477.3333333333333" y="498.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >English, Deutsch, Español,</text><text x="477.3333333333333" y="522.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >Français, Русский, Português</text><text x="477.3333333333333" y="547.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >and Polski – auto-detected.</text>
+<clipPath id="card5"><rect x="859" y="322" width="389" height="266" rx="18"/></clipPath>
+<rect x="859" y="322" width="389" height="266" rx="18" fill="#1f232c"/>
+<rect x="859" y="322" width="389" height="5" fill="#4cc978" fill-opacity="0.9" clip-path="url(#card5)"/>
+<rect x="859" y="322" width="389" height="266" rx="18" fill="none" stroke="#343844"/>
+<circle cx="916.6666666666666" cy="388.0" r="30" fill="#4cc978" fill-opacity="0.13" stroke="#4cc978" stroke-opacity="0.35"/><g transform="translate(902.5666666666666 373.9) scale(1.175)" fill="none" stroke="#4cc978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g>
+<text x="890.6666666666666" y="462.0" font-size="25" font-weight="700" fill="#e9ecf2" text-anchor="start" >Private by design</text>
+<text x="890.6666666666666" y="498.0" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >No telemetry, nothing on disk,</text><text x="890.6666666666666" y="522.65" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >official Cfx.re hosts only,</text><text x="890.6666666666666" y="547.3" font-size="17" font-weight="400" fill="#9aa1b2" text-anchor="start" >player identifiers never read.</text>
+</svg>

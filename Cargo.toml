@@ -1,0 +1,48 @@
+[package]
+name = "cfxlens"
+version = "2.0.2"
+edition = "2024"
+rust-version = "1.95"
+description = "Local FiveM & RedM server browser with in-depth Cfx.re server analysis"
+license = "MIT"
+readme = "README.md"
+keywords = ["fivem", "redm", "cfx", "server-browser", "egui"]
+categories = ["gui", "games"]
+publish = false
+exclude = ["/docs", "/scripts", "/.github"]
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["default_fonts", "glow", "wayland", "x11", "accesskit", "clipboard", "links", "system_fonts"] }
+egui_extras = { version = "0.38.1", default-features = false }
+ureq = { version = "3.6.0", default-features = false, features = ["rustls", "gzip"] }
+prost = "0.14.6"
+regex = "1.13.2"
+serde_json = "1.0.157"
+image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
+dns-lookup = "4.0.2"
+sys-locale = "0.3.2"
+base64 = "0.23.1"
+
+[features]
+# Offline UI testing with synthetic data. Never enabled for releases.
+demo = []
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"
+debug = false
+incremental = false
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unwrap_used = "warn"
+
+[build-dependencies]
+embed-resource = "3.0.12"
