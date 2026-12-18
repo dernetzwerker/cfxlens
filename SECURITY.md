@@ -20,6 +20,7 @@ enforced in code and covered by tests:
 | --- | --- |
 | Network | HTTPS only, fixed host allowlist (`src/cfx/http.rs`), redirects validated hop by hop, hard size and time limits |
 | Direct queries | Opt-in only (`info.json`, `dynamic.json`, `players.json`; identifiers are never read). Private, loopback, link-local, CGNAT and documentation ranges are always blocked (no SSRF into your LAN), no redirects |
+| IP protection | Optional Tor/SOCKS5/HTTP routing, fail-closed (no fallback to a direct connection), remote DNS via SOCKS5h, per-server Tor isolation, reverse DNS disabled while active |
 | Untrusted text | Colour codes, control characters and Unicode bidi/zero-width characters are stripped before display or copy |
 | Exports | CSV is protected against formula injection; raw JSON has invisible characters escaped |
 | Parsing | Protobuf frames, JSON and PNG are size-limited; malformed input is skipped, never panics |

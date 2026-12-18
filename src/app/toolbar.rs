@@ -41,11 +41,17 @@ impl App {
                 self.settings_menu(ui);
                 self.language_menu(ui);
                 ui.separator();
+                self.privacy_button(ui);
 
                 let (label, color) = if self.allow_direct { (s.direct_on, WARN) } else { (s.direct_off, MUTED) };
                 let icon = if self.allow_direct { "🔓" } else { "🔒" };
                 let toggle = egui::Button::new(RichText::new(format!("{icon} {label}")).color(color)).selected(self.allow_direct);
-                if ui.add(toggle).on_hover_text(s.direct_hint).clicked() {
+                let hint = if self.jobs.http.privacy().is_protected() {
+                    format!("{}\n\n🛡 {}", s.direct_hint, s.protected_note)
+                } else {
+                    s.direct_hint.to_string()
+                };
+                if ui.add(toggle).on_hover_text(hint).clicked() {
                     self.allow_direct = !self.allow_direct;
                     if let Some(id) = self.selected.clone() {
                         let eps = self.selected_endpoints();

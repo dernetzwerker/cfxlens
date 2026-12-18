@@ -118,7 +118,7 @@ macro_rules! strings {
     ($($name:ident),* $(,)?) => {
         pub struct Strings {
             $(pub $name: &'static str,)*
-            /// Discourse trust levels 0–4.
+            /// Discourse trust levels 0 to 4.
             pub trust_levels: [&'static str; 5],
         }
 
@@ -173,6 +173,7 @@ strings! {
     report_title,
     copy_diagnostics, what_diag, players_hidden, players_direct_hint, players_unavailable, players_from_server, logo_error,
     ep_hidden, chip_ip_hidden, suspended_till,
+    privacy_title, privacy_off, privacy_on, route_off, route_tor, route_proxy, tor_port, detect_tor, tor_found, tor_not_found, proxy_url, proxy_hint, invalid_proxy, scope_all, scope_hint, rotate_ip, rotate_hint, new_identity, check_ip, ip_result, ip_check_fail, fail_closed, rdns_off, protected_note, apply, applied,
 }
 
 #[cfg(test)]

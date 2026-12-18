@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 560" width="1280" height="560" font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f29"/><stop offset="1" stop-color="#0d0f13"/></linearGradient>
+  <linearGradient id="acc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a4d"/><stop offset="1" stop-color="#e2451a"/></linearGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#f26522" stop-opacity="0.28"/><stop offset="1" stop-color="#f26522" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/></filter>
+  
+</defs>
+<rect width="1280" height="560" rx="24" fill="url(#bg)"/><rect x="0.5" y="0.5" width="1279" height="559" rx="24" fill="none" stroke="#fff" stroke-opacity="0.07"/>
+<circle cx="640" cy="300" r="420" fill="url(#glow)"/>
+<text x="48" y="66" font-size="32" font-weight="800" fill="#e9ecf2" text-anchor="start" >IP protection</text>
+<text x="48" y="98" font-size="18" font-weight="400" fill="#9aa1b2" text-anchor="start" >Optional: route direct queries through Tor or your own proxy. A new random IP for every server.</text>
+<g filter="url(#shadow)"><rect x="48" y="200" width="280" height="170" rx="20" fill="#1f232c" stroke="#f26522" stroke-opacity="0.6"/></g>
+<g transform="translate(72 224) scale(0.125)">
+  <defs>
+    <linearGradient id="ip-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232733"/>
+      <stop offset="1" stop-color="#0e1014"/>
+    </linearGradient>
+    <linearGradient id="ip-or" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9a4d"/>
+      <stop offset="1" stop-color="#e2451a"/>
+    </linearGradient>
+    <radialGradient id="ip-glass" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#2f3545"/>
+      <stop offset="1" stop-color="#161920"/>
+    </radialGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#ip-bg)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1"/>
+  <line x1="322" y1="322" x2="410" y2="410" stroke="url(#ip-or)" stroke-width="56" stroke-linecap="round"/>
+  <circle cx="228" cy="228" r="132" fill="url(#ip-glass)"/>
+  <circle cx="228" cy="228" r="132" fill="none" stroke="url(#ip-or)" stroke-width="34"/>
+  <g>
+    <rect x="148" y="170" width="160" height="32" rx="9" fill="#e9ecf2"/>
+    <rect x="148" y="212" width="160" height="32" rx="9" fill="url(#ip-or)"/>
+    <rect x="148" y="254" width="160" height="32" rx="9" fill="#e9ecf2"/>
+    <circle cx="286" cy="186" r="6" fill="#4cc978"/>
+    <circle cx="286" cy="228" r="6" fill="#ffffff"/>
+    <circle cx="286" cy="270" r="6" fill="#4cc978"/>
+    <rect x="164" y="182" width="64" height="8" rx="4" fill="#9aa1b2"/>
+    <rect x="164" y="224" width="64" height="8" rx="4" fill="#ffffff" fill-opacity="0.75"/>
+    <rect x="164" y="266" width="64" height="8" rx="4" fill="#9aa1b2"/>
+  </g>
+  <path d="M150 140 A110 110 0 0 1 250 112" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="10" stroke-linecap="round"/>
+</g>
+<text x="152" y="256" font-size="24" font-weight="800" fill="#e9ecf2" text-anchor="start" >CfxLens</text>
+<text x="152" y="280" font-size="15" font-weight="400" fill="#9aa1b2" text-anchor="start" >on your PC</text>
+<g transform="translate(72 312) scale(1.0833333333333333)" fill="none" stroke="#4cc978" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g>
+<text x="108" y="331" font-size="17" font-weight="700" fill="#4cc978" text-anchor="start" >Real IP stays hidden</text>
+<rect x="450" y="175" width="300" height="220" rx="20" fill="#1f232c" stroke="#b48cff" stroke-opacity="0.55"/>
+<text x="600.0" y="213" font-size="19" font-weight="700" fill="#e9ecf2" text-anchor="middle" >Tor network or proxy</text>
+<line x1="520" y1="285" x2="600" y2="255" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="600" y1="255" x2="680" y2="285" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="520" y1="285" x2="560" y2="340" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="560" y1="340" x2="645" y2="340" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="645" y1="340" x2="680" y2="285" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<line x1="600" y1="255" x2="645" y2="340" stroke="#b48cff" stroke-opacity="0.45" stroke-width="2"/>
+<circle cx="520" cy="285" r="13" fill="#0d0f13" stroke="#b48cff" stroke-width="2.5"/>
+<circle cx="600" cy="255" r="13" fill="#0d0f13" stroke="#b48cff" stroke-width="2.5"/>
+<circle cx="680" cy="285" r="13" fill="#0d0f13" stroke="#b48cff" stroke-width="2.5"/>
+<circle cx="560" cy="340" r="13" fill="#0d0f13" stroke="#b48cff" stroke-width="2.5"/>
+<circle cx="645" cy="340" r="13" fill="#0d0f13" stroke="#b48cff" stroke-width="2.5"/>
+<path d="M328 285 H 438" stroke="#4cc978" stroke-width="3"/>
+<path d="M428 278 l 10 7 l -10 7" fill="none" stroke="#4cc978" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(354.64 252)"><rect x="0" y="0" width="69" height="26" rx="13.0" fill="#4cc978" fill-opacity="0.14" stroke="#4cc978" stroke-opacity="0.55"/><text x="34.36" y="17.32" font-size="12" font-weight="600" fill="#4cc978" text-anchor="middle" >SOCKS5h</text></g>
+<path d="M750 285.0 C 810 285.0, 820 180, 870 180" fill="none" stroke="#f26522" stroke-width="3"/>
+<path d="M862 173 l 10 7 l -10 7" fill="none" stroke="#f26522" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="880" y="140" width="352" height="80" rx="16" fill="#1f232c" stroke="#f26522" stroke-opacity="0.5"/>
+<circle cx="922" cy="180" r="22" fill="#f26522" fill-opacity="0.13" stroke="#f26522" stroke-opacity="0.35"/><g transform="translate(911.66 169.66) scale(0.8616666666666667)" fill="none" stroke="#f26522" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="960" y="174" font-size="18" font-weight="700" fill="#e9ecf2" text-anchor="start" >Game server A</text>
+<text x="960" y="198" font-size="15" font-weight="400" fill="#9aa1b2" text-anchor="start" >sees Tor exit IP #1</text>
+<path d="M750 285.0 C 810 285.0, 820 290, 870 290" fill="none" stroke="#60a5fa" stroke-width="3"/>
+<path d="M862 283 l 10 7 l -10 7" fill="none" stroke="#60a5fa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="880" y="250" width="352" height="80" rx="16" fill="#1f232c" stroke="#60a5fa" stroke-opacity="0.5"/>
+<circle cx="922" cy="290" r="22" fill="#60a5fa" fill-opacity="0.13" stroke="#60a5fa" stroke-opacity="0.35"/><g transform="translate(911.66 279.66) scale(0.8616666666666667)" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="960" y="284" font-size="18" font-weight="700" fill="#e9ecf2" text-anchor="start" >Game server B</text>
+<text x="960" y="308" font-size="15" font-weight="400" fill="#9aa1b2" text-anchor="start" >sees Tor exit IP #2</text>
+<path d="M750 285.0 C 810 285.0, 820 400, 870 400" fill="none" stroke="#f0be3c" stroke-width="3"/>
+<path d="M862 393 l 10 7 l -10 7" fill="none" stroke="#f0be3c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="880" y="360" width="352" height="80" rx="16" fill="#1f232c" stroke="#f0be3c" stroke-opacity="0.5"/>
+<circle cx="922" cy="400" r="22" fill="#f0be3c" fill-opacity="0.13" stroke="#f0be3c" stroke-opacity="0.35"/><g transform="translate(911.66 389.66) scale(0.8616666666666667)" fill="none" stroke="#f0be3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="960" y="394" font-size="18" font-weight="700" fill="#e9ecf2" text-anchor="start" >Game server C</text>
+<text x="960" y="418" font-size="15" font-weight="400" fill="#9aa1b2" text-anchor="start" >sees Tor exit IP #3</text>
+<rect x="48" y="486" width="377" height="28" rx="14.0" fill="#4cc978" fill-opacity="0.14" stroke="#4cc978" stroke-opacity="0.55"/><text x="236.57999999999998" y="505.04" font-size="14" font-weight="600" fill="#4cc978" text-anchor="middle" >Fail-closed: nothing is sent if Tor is down</text>
+<rect x="437.15999999999997" y="486" width="125" height="28" rx="14.0" fill="#4cc978" fill-opacity="0.14" stroke="#4cc978" stroke-opacity="0.55"/><text x="499.88" y="505.04" font-size="14" font-weight="600" fill="#4cc978" text-anchor="middle" >No DNS leaks</text>
+<rect x="574.5999999999999" y="486" width="166" height="28" rx="14.0" fill="#b48cff" fill-opacity="0.14" stroke="#b48cff" stroke-opacity="0.55"/><text x="657.6199999999999" y="505.04" font-size="14" font-weight="600" fill="#b48cff" text-anchor="middle" >New IP per server</text>
+<rect x="752.6399999999999" y="486" width="231" height="28" rx="14.0" fill="#60a5fa" fill-opacity="0.14" stroke="#60a5fa" stroke-opacity="0.55"/><text x="868.1399999999999" y="505.04" font-size="14" font-weight="600" fill="#60a5fa" text-anchor="middle" >Tor Browser auto-detected</text>
+</svg>

@@ -117,7 +117,7 @@ impl App {
                     });
                     row.col(|ui| {
                         let (text, color) =
-                            if e.upvote > 0 { (format!("🚀 {}", e.upvote), ACCENT) } else { ("–".into(), MUTED) };
+                            if e.upvote > 0 { (format!("🚀 {}", e.upvote), ACCENT) } else { ("0".into(), MUTED) };
                         ui.label(RichText::new(text).color(color));
                     });
                     row.col(|ui| {

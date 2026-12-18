@@ -41,6 +41,8 @@ pub enum Msg {
     /// (server id, endpoint, result)
     Probe(String, String, Box<ProbeResult>),
     Rdns(String, Result<String, String>),
+    IpCheck(Result<http::IpCheck, String>),
+    TorDetected(Option<u16>),
 }
 
 #[derive(Clone)]
@@ -90,10 +92,23 @@ impl Jobs {
 
     pub fn probe(&self, id: String, endpoint: String) {
         self.run(move |h| {
-            let get = |path| h.probe(&endpoint, path);
-            let r = analysis::parse_probe(&endpoint, get("info.json"), get("dynamic.json"), get("players.json"));
+            let r = match h.probe_session() {
+                Ok(session) => {
+                    let get = |path| session.get(&endpoint, path);
+                    analysis::parse_probe(&endpoint, get("info.json"), get("dynamic.json"), get("players.json"))
+                }
+                Err(e) => analysis::parse_probe(&endpoint, Err(e.clone()), Err(e.clone()), Err(e)),
+            };
             Msg::Probe(id, endpoint, Box::new(r))
         });
+    }
+
+    pub fn check_ip(&self) {
+        self.run(|h| Msg::IpCheck(h.check_ip()));
+    }
+
+    pub fn detect_tor(&self) {
+        self.run(|_| Msg::TorDetected(http::detect_tor()));
     }
 
     pub fn rdns(&self, endpoint: String) {

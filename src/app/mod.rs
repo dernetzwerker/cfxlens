@@ -5,6 +5,7 @@ mod demo;
 mod detail;
 mod icons;
 mod jobs;
+mod privacy;
 mod sidebar;
 mod table;
 mod toolbar;
@@ -95,6 +96,7 @@ pub struct App {
     toast: Option<Toast>,
     /// Recent failures for "Copy diagnostics" (no personal data).
     diag: VecDeque<(Instant, String)>,
+    privacy_form: privacy::PrivacyForm,
 }
 
 impl App {
@@ -136,6 +138,7 @@ impl App {
             var_filter: String::new(),
             toast: None,
             diag: VecDeque::new(),
+            privacy_form: privacy::PrivacyForm::default(),
         };
         app.start();
         app
@@ -253,6 +256,13 @@ impl App {
                 Msg::Rdns(ep, r) => {
                     self.rdns.insert(ep, r.into());
                 }
+                Msg::IpCheck(r) => {
+                    if let Err(e) = &r {
+                        self.note("ip check", e);
+                    }
+                    self.privacy_form.ip_check = Some(r.into());
+                }
+                Msg::TorDetected(port) => self.privacy_form.tor_detect = Some(Load::Done(port)),
             }
         }
     }
@@ -272,10 +282,11 @@ impl App {
             ListState::Failed(e) => format!("failed: {e}"),
         };
         let mut out = format!(
-            "CfxLens {} diagnostics\nOS: {} {}\nServer list: {state}\nDirect query: {}\nLogos: {} ({} of {} listed servers publish one)\n\nRecent errors ({}):\n",
+            "CfxLens {} diagnostics\nOS: {} {}\nServer list: {state}\nIP protection: {}\nDirect query: {}\nLogos: {} ({} of {} listed servers publish one)\n\nRecent errors ({}):\n",
             env!("CARGO_PKG_VERSION"),
             std::env::consts::OS,
             std::env::consts::ARCH,
+            privacy_label(&self.jobs.http.privacy()),
             if self.allow_direct { "on" } else { "off" },
             if self.show_logos { "on" } else { "off" },
             self.servers.iter().filter(|s| s.logo_url.is_some()).count(),
@@ -353,6 +364,10 @@ impl App {
         self.toast = Some(Toast { text: format!("✔ {}", fmt(self.s().copied, &[&what])), at: Instant::now(), ok: true });
     }
 
+    fn toast_ok(&mut self, text: &str) {
+        self.toast = Some(Toast { text: format!("✔ {text}"), at: Instant::now(), ok: true });
+    }
+
     fn error_toast(&mut self, text: &str) {
         self.toast = Some(Toast { text: format!("✖ {text}"), at: Instant::now(), ok: false });
     }
@@ -398,6 +413,16 @@ impl App {
     }
 }
 
+/// Route summary for diagnostics; never includes proxy credentials or addresses.
+fn privacy_label(p: &http::Privacy) -> String {
+    let route = match &p.route {
+        http::Route::Direct => "off".to_string(),
+        http::Route::Tor { port } => format!("tor:{port}"),
+        http::Route::Proxy(_) => "proxy".to_string(),
+    };
+    format!("{route}, all traffic: {}, rotate: {}", p.all_traffic, p.rotate)
+}
+
 impl eframe::App for App {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
@@ -422,6 +447,7 @@ impl eframe::App for App {
             .min_size(400.0)
             .max_size(1100.0)
             .show(ui, |ui| self.detail_panel(ui));
+        self.privacy_window(&ctx);
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(theme::BG).inner_margin(egui::Margin::symmetric(8, 6)))
             .show(ui, |ui| self.server_table(ui));

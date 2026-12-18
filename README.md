@@ -1,19 +1,21 @@
 <div align="center">
 
-<img src="docs/images/banner.svg" alt="CfxLens – the FiveM &amp; RedM server browser that shows you what's behind a server" width="100%">
+<img src="docs/images/banner.svg" alt="CfxLens: the FiveM &amp; RedM server browser that shows you what's behind a server" width="100%">
 
 <br>
 
-Browse every public server with the filters you know from FiveM plus a deep Cfx.re analysis:
-IP & port, owner, server software, detected stack and more. Copy everything with one click.
+Browse every public server with the filters you know from FiveM, plus a deep Cfx.re analysis:
+IP & port, owner, server software, detected stack, logos and banners. Copy everything with one click.
+Optional IP protection through Tor or your own proxy.
 
+[![Version](https://img.shields.io/badge/version-2.1.1-F26522?style=flat-square)](CHANGELOG.md)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows)](#-download)
 [![Rust](https://img.shields.io/badge/rust-1.95%2B-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org)
 [![License](https://img.shields.io/badge/license-MIT-2EA44F?style=flat-square)](LICENSE)
-[![Languages](https://img.shields.io/badge/languages-7-F26522?style=flat-square)](#-languages)
+[![Languages](https://img.shields.io/badge/languages-7-B48CFF?style=flat-square)](#-languages)
 [![Telemetry](https://img.shields.io/badge/telemetry-none-4CC978?style=flat-square)](#-privacy--security)
 
-[Features](#-features) · [Anatomy](#-anatomy-of-an-analysis) · [Download](#-download) · [Search syntax](#-search-syntax) · [Privacy](#-privacy--security) · [Build](#-building-from-source) · [FAQ](#-faq) · 🇩🇪 [Deutsch](README.de.md)
+[Features](#-features) · [Anatomy](#-anatomy-of-an-analysis) · [IP protection](#%EF%B8%8F-ip-protection) · [Download](#-download) · [Search](#-search-syntax) · [Privacy](#-privacy--security) · [Build](#%EF%B8%8F-building-from-source) · [FAQ](#-faq) · 🇩🇪 [Deutsch](README.de.md)
 
 <br>
 
@@ -39,7 +41,7 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 
 ### 🧭 Server browser
 - The complete public server list (official Cfx.re stream)
-- **Server logos** and **country flags** in every row, server banner in the detail view
+- **Server logos** and **country flags** in every row
 - Filters: game, country, language, tags (with/without), game build, empty/full, OneSync, pure mode, ScriptHook, min. players & slots
 - Powerful search syntax with regex support
 - Sort by players, boost, name, slots or resources
@@ -49,12 +51,12 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 <td width="50%" valign="top">
 
 ### 🔬 Server analysis
-- **IP:port** and connection type (direct IP or Cfx proxy)
+- **Server banner** and logo from the official Cfx image host
+- **IP:port** and connection type (direct IP, Cfx proxy or hidden)
 - **Owner**: name, ID, forum profile, public forum stats
 - **Software**: FXServer build rated against official artifact versions, txAdmin version
 - **Stack detection**: framework, inventory, voice, database, phone, anticheat
-- All public variables, resources and the player list
-- Optional direct query (`info.json`, `dynamic.json`, `players.json`) and reverse DNS
+- All public variables and resources, suspension status
 
 </td>
 </tr>
@@ -62,7 +64,7 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 <td valign="top">
 
 ### 📋 Copy everything
-- **Copy all** a complete, readable text report
+- **Copy all**: a complete, readable text report
 - Copy button next to every single value
 - Raw JSON, join link, resource and player lists
 - Flag emoji in exports (rendered by Discord & co.)
@@ -70,10 +72,11 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 </td>
 <td valign="top">
 
-### 🪶 Lightweight & private
+### 🛡️ Lightweight & private
 - One portable `.exe`, no installer, no account
-- Talks to official Cfx.re services only
-- Nothing is stored, no logs, no settings, no cache
+- Nothing is stored: no logs, no settings, no cache
+- Optional **IP protection** through Tor or your own proxy/VPN
+- Direct queries (`info.json`, `dynamic.json`, `players.json`) only on request
 - Native, GPU-accelerated UI (Rust + egui)
 
 </td>
@@ -86,7 +89,7 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 
 Select any server and CfxLens assembles everything that is publicly known about it:
 
-<img src="docs/images/anatomy.svg" alt="Annotated detail panel: status chips, player load, copy all, tabs, IP and port, owner" width="100%">
+<img src="docs/images/anatomy.svg" alt="Annotated detail panel: banner, status chips, player load, copy all, tabs, IP and port, owner" width="100%">
 
 <details>
 <summary><b>📸 More screenshots</b></summary>
@@ -98,10 +101,49 @@ Select any server and CfxLens assembles everything that is publicly known about 
 
 </details>
 
+## 🛡️ IP protection
+
+<img src="docs/images/ip-protection.svg" alt="CfxLens routes direct queries through Tor or a proxy; every game server sees a different exit IP" width="100%">
+
+Direct queries contact the game server itself, so its owner could see your IP. With IP protection they go
+through **Tor** or your own **proxy/VPN** instead.
+
+<table>
+<tr>
+<td width="55%" valign="top">
+
+**Set up in four steps**
+
+1. Start the [Tor Browser](https://www.torproject.org/download/) (or the Tor service) and keep it running.
+2. Click **🛡 IP visible** in the top bar and choose **Tor**.
+3. Click **Detect Tor**, then **Apply**. The button turns green: **IP protected · Tor**.
+4. Optional: **Check visible IP** shows which address the outside world sees.
+
+</td>
+<td width="45%" valign="top">
+
+<img src="docs/screenshots/ip-protection-window.png" alt="IP protection window" width="100%">
+
+</td>
+</tr>
+</table>
+
+| Option | What it does |
+| --- | --- |
+| **New random IP for every server** | Tor stream isolation: each server sees a different Tor exit. On by default. |
+| **New identity** | Switches to a fresh Tor circuit right away. |
+| **Route all connections** | Sends the Cfx API (list, details, logos) through Tor too. Cloudflare often blocks Tor there, so the list may not load. |
+| **Own proxy / VPN** | Uses `socks5://host:port` or `http://host:port` instead of Tor. |
+
+> [!IMPORTANT]
+> **Fail-closed:** if Tor or the proxy is unreachable, nothing is sent. There is never a silent fallback to your
+> real IP. DNS is resolved by the proxy (SOCKS5h) and reverse DNS is disabled while protection is on.
+> Settings are not saved, so enable protection again after each start.
+
 ## 📥 Download
 
 1. Grab **`CfxLens.exe`** from the [latest release](../../releases/latest).
-2. Double-click it – done. No installation required.
+2. Double-click it. No installation required.
 
 > [!NOTE]
 > The executable is not code-signed, so Windows SmartScreen may warn on first launch
@@ -142,7 +184,7 @@ Want to add yours? See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language).
 
 ## 🔒 Privacy & security
 
-<img src="docs/images/how-it-works.svg" alt="Data flow: CfxLens talks to frontend.cfx-services.net, changelogs-live.fivem.net and forum.cfx.re over HTTPS; game servers only on opt-in; local network always blocked" width="100%">
+<img src="docs/images/how-it-works.svg" alt="Data flow: CfxLens talks to official Cfx.re hosts over HTTPS; game servers only on opt-in; local network always blocked" width="100%">
 
 <details>
 <summary><b>Host list</b></summary>
@@ -150,14 +192,17 @@ Want to add yours? See [CONTRIBUTING.md](CONTRIBUTING.md#adding-a-language).
 
 | Host | Purpose | When |
 | --- | --- | --- |
-| `frontend.cfx-services.net` | server list, server details, logos | always |
+| `frontend.cfx-services.net` | server list, server details | always |
+| `cfx-server-metadata.cfx-services.net` | server logos and banners | when shown |
 | `changelogs-live.fivem.net` | official artifact versions | when a server is opened |
 | `forum.cfx.re` | owner's public forum profile | when a server is opened |
 | the game server itself | `info.json` / `dynamic.json` / `players.json` | **only if you enable "Direct query"** |
+| `check.torproject.org` | shows your visible IP | only when you click "Check visible IP" |
 
 </details>
 
-- **Opt-in direct queries.** Enabling them reveals your IP to the server owner. Private and local
+- **Official hosts only.** Images are loaded only from Cfx's own servers, never from third-party links a server owner might set.
+- **Opt-in direct queries.** Without IP protection they reveal your IP to the server owner. Private and local
   addresses are always blocked, so a malicious listing cannot make CfxLens probe your own network.
 - **No persistence.** No logs, settings or caches are written to disk.
 - **No player data.** Player identifiers (license, Steam, Discord …) are never read, shown or exported.
@@ -197,8 +242,8 @@ cfxlens/
 ├── src/
 │   ├── main.rs          entry point, window setup
 │   ├── sanitize.rs      cleaning of untrusted text
-│   ├── app/             state, background jobs, logo cache, views
-│   ├── cfx/             Cfx.re API, protobuf, filters, analysis, report
+│   ├── app/             state, background jobs, image cache, IP protection, views
+│   ├── cfx/             Cfx.re API, routing, protobuf, filters, analysis, report
 │   ├── i18n/            languages and localized country/language names
 │   └── ui/              theme, widgets, flags
 └── build.rs             embeds icon and version info into the .exe
@@ -211,38 +256,50 @@ cfxlens/
 <details>
 <summary><b>Why is the IP of some servers not shown?</b></summary>
 <br>
-Servers behind the Cfx.re proxy (<code>*.users.cfx.re</code>) hide their real address. CfxLens shows what is
-publicly listed and marks the connection type – it does not try to uncover hidden addresses.
+Servers behind the Cfx.re proxy (<code>*.users.cfx.re</code>) or with a private listing hide their real address.
+CfxLens shows what is publicly listed and marks the connection type. It does not try to uncover hidden addresses.
 </details>
 
 <details>
-<summary><b>Why are there no player identifiers?</b></summary>
+<summary><b>Why does the player list say it is hidden?</b></summary>
 <br>
-They are personal data of players. CfxLens is about servers, so player identifiers are deliberately never read.
+Cfx.re now anonymises player lists: every entry is just "Player". Enable <b>Direct query</b> to read the real
+list from the server itself, ideally together with IP protection. Some servers protect their list with
+<code>sv_playersToken</code>; then nobody outside can see it.
 </details>
 
 <details>
-<summary><b>A logo or the player list is missing.</b></summary>
+<summary><b>A logo is missing.</b></summary>
 <br>
-Not every server sets a logo, and Cfx.re anonymises player lists (every entry shows as "Player"). Enable
-<b>Direct query</b> to read both from the server itself (this reveals your IP to its owner). Some servers protect
-their player list with <code>sv_playersToken</code> – then it cannot be shown. If logos are missing everywhere,
-use <b>⚙ → Copy diagnostics</b> and attach the result to an issue.
+Not every server sets a logo. If logos are missing everywhere, use <b>⚙ → Copy diagnostics</b> and attach the
+result to an issue.
 </details>
 
 <details>
-<summary><b>The server list does not load.</b></summary>
+<summary><b>The server list does not load with IP protection.</b></summary>
 <br>
-The Cfx.re endpoints are not officially documented and may change. Check your connection, try
-<kbd>F5</kbd>, and open an issue if it persists. You can still analyze a server by entering its join code.
+Turn off <b>Route all connections</b>. Cloudflare often blocks the Cfx API over Tor. Direct queries stay protected either way.
 </details>
+
+<details>
+<summary><b>Do I need Tor?</b></summary>
+<br>
+Only for IP protection. CfxLens does not bundle Tor; the Tor Browser or the Tor service is detected automatically.
+A SOCKS5 or HTTP proxy from your VPN provider works as well.
+</details>
+
+## ⚖️ Legal notice
+
+CfxLens is an unofficial tool. It only reads data that is publicly visible in the official server list. Use it
+at your own risk, respect the terms of Cfx.re and Rockstar Games, and do not collect or publish personal data of
+server owners or players.
 
 ## 📜 License & credits
 
 CfxLens is released under the [MIT License](LICENSE).
 
-- Flag images: [lipis/flag-icons](https://github.com/lipis/flag-icons) (MIT) – [license](assets/licenses/flag-icons-MIT.txt)
-- Country and language names: [Unicode CLDR](https://cldr.unicode.org) via [Babel](https://babel.pocoo.org) – [license](assets/licenses/unicode-cldr.txt)
+- Flag images: [lipis/flag-icons](https://github.com/lipis/flag-icons) (MIT), see [license](assets/licenses/flag-icons-MIT.txt)
+- Country and language names: [Unicode CLDR](https://cldr.unicode.org) via [Babel](https://babel.pocoo.org), see [license](assets/licenses/unicode-cldr.txt)
 - Built with [egui](https://github.com/emilk/egui), [ureq](https://github.com/algesten/ureq), [rustls](https://github.com/rustls/rustls) and [prost](https://github.com/tokio-rs/prost)
 
 <sub>CfxLens is an independent project and is not affiliated with Cfx.re, Rockstar Games or Take-Two Interactive.

@@ -3,7 +3,7 @@
 /// Upper bound for a single displayed value.
 pub const MAX_FIELD_LEN: usize = 4096;
 
-/// Removes FiveM colour codes (`^0`–`^9`, `^*`, `^_`, `^~`, `^r`, `^=`).
+/// Removes FiveM colour codes (`^0` to `^9`, `^*`, `^_`, `^~`, `^r`, `^=`).
 pub fn strip_color_codes(input: &str) -> String {
     let mut out = String::with_capacity(input.len());
     let mut chars = input.chars().peekable();
