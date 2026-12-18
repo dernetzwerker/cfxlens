@@ -4,7 +4,7 @@
 
 <br>
 
-Browse every public server with the filters you know from FiveM – plus a deep Cfx.re analysis:
+Browse every public server with the filters you know from FiveM plus a deep Cfx.re analysis:
 IP & port, owner, server software, detected stack and more. Copy everything with one click.
 
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D6?style=flat-square&logo=windows)](#-download)
@@ -62,7 +62,7 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 <td valign="top">
 
 ### 📋 Copy everything
-- **Copy all** – a complete, readable text report
+- **Copy all** a complete, readable text report
 - Copy button next to every single value
 - Raw JSON, join link, resource and player lists
 - Flag emoji in exports (rendered by Discord & co.)
@@ -73,7 +73,7 @@ IP & port, owner, server software, detected stack and more. Copy everything with
 ### 🪶 Lightweight & private
 - One portable `.exe`, no installer, no account
 - Talks to official Cfx.re services only
-- Nothing is stored – no logs, no settings, no cache
+- Nothing is stored, no logs, no settings, no cache
 - Native, GPU-accelerated UI (Rust + egui)
 
 </td>
@@ -236,10 +236,6 @@ use <b>⚙ → Copy diagnostics</b> and attach the result to an issue.
 The Cfx.re endpoints are not officially documented and may change. Check your connection, try
 <kbd>F5</kbd>, and open an issue if it persists. You can still analyze a server by entering its join code.
 </details>
-
-## 🤝 Contributing
-
-Issues and pull requests are welcome – please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ## 📜 License & credits
 
